@@ -75,8 +75,7 @@ Custom recognition quality depends on the number, consistency, and variety of ex
 
 ## Speech-to-Text
 
-Gestify includes an English-only Speech-to-Text page that converts microphone
-speech into on-screen captions.
+Gestify includes an English-only Speech-to-Text page that converts microphone speech into on-screen captions. Urdu transcription is not currently supported.
 
 Features:
 
@@ -154,7 +153,7 @@ The project has been tested in these environments:
 
 The tested Fedora laptop uses an older Intel Core i3 M330 CPU. MediaPipe 0.10.14 initialized successfully on that machine. A newer MediaPipe build previously caused an AES-instruction compatibility crash on that particular CPU. Keep the tested version on that hardware unless a newer version has been verified there.
 
-The exact packages pinned in [requirements.txt](requirements.txt) are the project's base Python dependencies. MediaPipe 0.10.14 is installed separately because the tested setup uses it without installing its optional dependency set.
+The exact packages pinned in [requirements.txt](requirements.txt) are the project's base Python dependencies. MediaPipe 0.10.14 is installed separately because the tested setup uses it without installing its optional dependency set. If Speech-to-Text reports that faster_whisper is unavailable, install it in the active virtual environment with python -m pip install faster-whisper==1.2.1.
 
 ## Installation
 
@@ -367,6 +366,7 @@ A previous tested configuration using a newer MediaPipe build failed on an Intel
 
 ## Current limitations
 
+- No formal accuracy benchmark or confusion matrix is published; demonstrations should not be treated as measured accuracy.
 - The 24 static ASL letters have not yet been formally benchmarked.
 - J and Z require motion-aware recognition and are not reliably handled by the current single-frame alphabet classifier.
 - Gesture-to-word mappings are configurable shortcuts, not full ASL translation.
