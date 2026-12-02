@@ -29,7 +29,7 @@ MEDIAPIPE_VERSION = "0.10.14"
 
 def find_python_311():
     if sys.version_info[:2] == (3, 11):
-        return sys.executable
+        return [sys.executable]
 
     candidates = [["py", "-3.11"], ["python3.11"]] if os.name == "nt" else [
         ["python3.11"], ["python", "-3.11"]
@@ -88,7 +88,7 @@ def main():
     if not args.no_venv:
         base_python = find_python_311()
         venv_path = destination / ".venv"
-        run([base_python, "-m", "venv", str(venv_path)], cwd=destination)
+        run(base_python + ["-m", "venv", str(venv_path)], cwd=destination)
         python_command = [
             str(venv_path / ("Scripts/python.exe" if os.name == "nt" else "bin/python"))
         ]
