@@ -116,14 +116,15 @@ def main():
         )
 
     if args.download_speech_model:
-        try:
-            from faster_whisper import WhisperModel
-        except ImportError as exc:
-            raise RuntimeError(
-                "Install requirements first, then rerun with --download-speech-model."
-            ) from exc
         print("Downloading Whisper Base for offline speech-to-text...")
-        WhisperModel("base", device="cpu", compute_type="int8")
+        run(
+            python_command + [
+                "-c",
+                "from faster_whisper import WhisperModel; "
+                "WhisperModel('base', device='cpu', compute_type='int8')",
+            ],
+            cwd=destination,
+        )
         print("Offline speech model is ready in the local model cache.")
     else:
         print("To prepare offline speech-to-text, rerun with --download-speech-model.")
