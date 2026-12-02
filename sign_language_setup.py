@@ -61,8 +61,8 @@ def main():
         destination = SOURCE_DIR / destination
     destination = destination.resolve()
 
-    if destination == SOURCE_DIR or SOURCE_DIR in destination.parents:
-        raise RuntimeError("Choose a destination outside the source repository.")
+    if destination == SOURCE_DIR:
+        raise RuntimeError("Choose a destination folder, not the source repository itself.")
 
     destination.mkdir(parents=True, exist_ok=True)
     for filename in PROJECT_FILES:
