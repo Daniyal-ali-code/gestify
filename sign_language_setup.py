@@ -62,6 +62,11 @@ def main():
     parser.add_argument("--no-venv", action="store_true", help="use the current Python")
     parser.add_argument("--no-install", action="store_true", help="skip package installation")
     parser.add_argument("--no-run", action="store_true", help="do not launch Gestify")
+    parser.add_argument(
+        "--download-speech-model",
+        action="store_true",
+        help="download Whisper Base once for offline speech-to-text",
+    )
     args = parser.parse_args()
 
     destination = Path(args.dir).expanduser()
@@ -110,8 +115,21 @@ def main():
             cwd=destination,
         )
 
+    if args.download_speech_model:
+        try:
+            from faster_whisper import WhisperModel
+        except ImportError as exc:
+            raise RuntimeError(
+                "Install requirements first, then rerun with --download-speech-model."
+            ) from exc
+        print("Downloading Whisper Base for offline speech-to-text...")
+        WhisperModel("base", device="cpu", compute_type="int8")
+        print("Offline speech model is ready in the local model cache.")
+    else:
+        print("To prepare offline speech-to-text, rerun with --download-speech-model.")
+
     print(f"Gestify project created at: {destination}")
-    print("The app downloads missing model files when first launched.")
+    print("The app downloads missing MediaPipe model files when first launched.")
 
     if not args.no_run:
         run(python_command + ["app.py"], cwd=destination)
