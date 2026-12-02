@@ -15,7 +15,15 @@ from pathlib import Path
 
 
 SOURCE_DIR = Path(__file__).resolve().parent
-PROJECT_FILES = ("app.py", "requirements.txt", "run.bat", "run.sh", "README.md")
+PROJECT_FILES = (
+    "app.py",
+    "speech_to_text.py",
+    "settings.json",
+    "requirements.txt",
+    "run.bat",
+    "run.sh",
+    "README.md",
+)
 MEDIAPIPE_VERSION = "0.10.14"
 
 
