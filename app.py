@@ -2031,7 +2031,7 @@ class App(ctk.CTk):
             filetypes=[("Text file", "*.txt")]
         )
         if path:
-            Path(path).write_text(text + "\\n", encoding="utf-8")
+            Path(path).write_text(text + "\n", encoding="utf-8")
             self.flash(f"Saved {Path(path).name}")
 
     def on_close(self):
